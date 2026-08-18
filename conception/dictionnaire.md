@@ -2,38 +2,53 @@
 
 
 | NOM | DESCRIPTION | TYPE |TAILLE | CONTRAINTES | REMARQUES | 
+| --- | --- | --- | --- | --- | --- |    
+| id_personne | Identification de l'usager | INT | --- | Généré automatiquement, obligatoire | --- |  
+| nom_personne | Nom de l'usager | VARCHAR | 50 | Obligatoire | --- |  
+| prenom_personne | Prénom de l'usager | VARCHAR | 50 | Obligatoire | --- | 
+| tel_personne | Téléphone de l'usager | VARCHAR | 12 | Obligatoire | --- |  
+| mail_personne | Adresse email de l'usager | VARCHAR | 50 | Obligatoire | --- |  
+| statut_adhesion | Si l'usager est adhérent ou non | BOOLEAN | --- | Obligatoire | Faux par défaut |  
 | --- | --- | --- | --- | --- | --- |  
-| nom_donneur | Nom de la personne faisant un don | VARCHAR | 50 | Obligatoire | ... |  
-| tel_donneur | Numéro de téléphone du donneur | VARCHAR | 15 | Obligatoire | ... |  
-| statut_adhesion | Si le donneur est adhérent ou pas | BOOLEEN | --- | Obligatoire | Par défaut false |  
-| numero_objet | Numéro de l'objet | INT | --- | Identifiant, automatique ? | ... |  
-| nom_objet | Nom de l'objet | VARCHAR | 50 | Obligatoire | ... |  
-| categorie_objet | Catégorie à laquelle l'objet appartient | ENUM CATEGORIE | --- | Obligatoire | Choix entre : mobilier, électroménager, livres, vaisselle, textile, jouets, bricolage |  
-| etat_arrivee | Etat de l'objet à son arrivée | ENUM ETAT | --- | Obligatoire | Choix entre : bon état, à réparer, hors services |  
-| poids_objet | Poids de l'objet | SMALLINT | --- | Obligatoire | ... |  
-| statut_objet | Statut de l'objet dans son parcours | ENUM STATUT | --- | Obligatoire, au delà de 6 mois statut forcé : sorti | Choix entre : arrivé, trié, en réparation, mis en rayon, vendu, sorti -- par défaut arrivé |  
-| debut_reparation | Date de début de réparation d'un objet | DATE | --- | Obligatoire | ... |  
-| fin_reparation | Date de fin de réparation d'un objet | DATE | --- | Obligatoire | ... |  
-| prix_objet | Prix fixé pour la vente de l'objet | INT | --- | Obligatoire | ... |  
-| date_vente | Date de vente de l'objet | DATE | --- | Obligatoire | ... |  
-| prix_vente | Prix réellement payé de l'objet | INT | --- | Obligatoire | ... |  
-| mode_paiement | Mode de paiement du client | ENUM MODE | --- | Obligatoire | Choix entre : espèces, CB, chèques, virements, autre |  
-| nom_benevole | Nom du bénévole | VARCHAR | 50 | Obligatoire | ... |  
-| prenom_benevole | Prénom du bénévole | VARCHAR | 50 | Obligatoire | ... |  
-| tel_benevole | Numéro du bénévole | VARCHAR | 10 | Obligatoire | ... |  
-| mail_benevole | Mail du bénévole | VARCHAR | 50 | Obligatoire | ... |  
-| competences | Initulé de la compétence | VARCHAR | 20 | Obligatoire | ... |  
-| nom_atelier | Nom de l'atelier | VARCHAR | 50 | Obligatoire | ... |  
-| date_atelier | Date à laquelle se déroule l'atelier | DATE | ... | Obligaoire | ... |  
-| duree_atelier | Durée de l'atelier | SMALLINT | ... | Obligatoire | ... |  
-| nbplace | Nombre de places pour l'atelier | SMALLINT | ... | Obligatoire | ... |  
-| present | Indique si les gens inscrits sont venus ou non à l'atelier | BOOLEEN | ... | Obligatoire | Par défaut FALSE |  
-| ... | ... | ... | ... | ... | ... |  
-| ... | ... | ... | ... | ... | ... |  
-| ... | ... | ... | ... | ... | ... |  
-| ... | ... | ... | ... | ... | ... |  
-| ... | ... | ... | ... | ... | ... |  
-| ... | ... | ... | ... | ... | ... |  
+| id_benevole | Identification du bénévole | INT | --- | Généré automatiquement, obligatoire | --- |  
+| date_entree | Date d'entrée en tant que bénévole | DATE | --- | Obligatoire | --- |  
+| --- | --- | --- | --- | --- | --- | 
+| id_atelier | Identification de l'atelier | INT | --- | Généré automatiquement, obligatoire | --- |  
+| nom_atelier | Intitulé de l'atelier | VARCHAR | 50 | Obligatoire | --- |  
+| date_atelier | Date où se déroule l'atelier | DATE | --- | Obligatoire | --- |  
+| duree_atelier | Durée en heures de l'atelier | FLOAT | --- | Obligatoire | --- |  
+| nb_place | Nombre de places pour l'atelier | SMALLINT | --- | Obligatoire | --- |  
+| --- | --- | --- | --- | --- | --- | 
+| id_vente | Identification de la vente | INT | --- | Généré automatiquement, obligatoire | --- |  
+| date_vente | Date à laquelle un objet est vendu | DATE | --- | Obligatoire | --- |  
+| mode_paiement | Moyen de paiement utilisé | ENUM modepaiement | --- | Obligatoire | Au choix entre : espèces, CB, chèques | 
+| --- | --- | --- | --- | --- | --- | 
+| id_depot | Identification du dépôt | INT | --- | Généré automatiquement, obligatoire | --- |  
+| date_depot | Date à laquelle un objet a été déposé | DATE | --- | Obligatoire | --- |
+| lieux_depot | Lieux de collecte de l'objet | VARCHAR | 50 | Obligatoire | --- |  
+| --- | --- | --- | --- | --- | --- | 
+| id_categorie | Identification de la categorie | INT | --- | Généré automatiquement, obligatoire | --- |  
+| nom_categorie | Nom de la catégorie | VARCHAR | 50 | Obligatoire | --- |  
+| --- | --- | --- | --- | --- | --- | 
+| numero_objet | Identification de l'objet | INT | --- | Généré automatiquement, obligatoire | --- |  
+| nom_objet | Désignation de l'objet | VARCHAR | 50 | Obligatoire | --- |  
+| etat_arrive | Etat de l'objet | ENUM ETAT | --- | Obligatoire | Au choix : bon état, à réparer, hors services |  
+| poids_objet | Poids de l'objet en kilos | INT | --- | Obligatoire | --- |  
+| statut_objet | Statut de l'objet | ENUM STATUT | --- | Obligatoire | Au choix : arrivé, en réparation, en rayon, vendu, recyclé |  
+| prix_objet | Tarif auquel est mis en vente l'objet | INT | --- | --- | non-obligatoire car difficile de donner un prix à un objet non réparé |  
+| prix_vente | Prix auquel l'objet est réellement vendu | INT | --- | --- | --- |  
+| --- | --- | --- | --- | --- | --- | 
+| id_competence | Identification de la compétence | INT | --- | Généré automatiquement, obligatoire | --- |  
+| nom_competence | Désignation de la compétence | VARCHAR | 50 | Obligatoire | --- |  
+| --- | --- | --- | --- | --- | --- | 
+| debut_reparation | Date du début des réparation | DATE | --- | Obligatoire | --- |  
+| fin_reparation | Date de fin des réparation | Date | --- | Obligation | --- |  
+| resultat_reparation | Si la réparation à réussi ou non | BOOLEEN | --- | Obligatoire | Par défaut FALSE |  
+| date_inscription | Date à laquelle l'usager s'est inscrit à l'atelier | DATE | --- | Obligatoire | --- |  
+| present | Si l'usager était présent ou non | BOOLEEN | --- | Obligatoire | --- |  
+
+
+
 ----
 ## Questionnements :  
 - Que fait-on des objets sortis après 6 mois sans être vendus ? Recyclage ??

@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: adatabase-db
+    environment:
+      POSTGRES_USER: ada
+      POSTGRES_PASSWORD: ada
+      POSTGRES_DB: adatabase
+    ports:
+      - "5400:5432"
+    volumes:
+      - ./migration_up.sql:/docker-entrypoint-initdb.d/adatabase.sql
+      - adatabase-data:/var/lib/postgresql/data
+
+volumes:
+  adatabase-data:
