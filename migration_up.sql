@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS personne(
 CREATE TABLE IF NOT EXISTS benevole(
     id_benevole INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     date_entree DATE NOT NULL,
+    disponibilite BOOLEAN NOT NULL,
     id_personne INT NOT NULL REFERENCES personne(id_personne)
 );
 
@@ -62,6 +63,7 @@ CREATE TABLE IF NOT EXISTS objet (
     poids_objet INT NOT NULL,
     statut_objet statut NOT NULL DEFAULT('arrivé'),
     prix_objet INT,
+    date_mise_en_rayon DATE,
     prix_vente INT,
     id_depot INT NOT NULL REFERENCES depot(id_depot),
     id_vente INT REFERENCES vente(id_vente),
@@ -76,8 +78,8 @@ CREATE TABLE IF NOT EXISTS maitriser (
 CREATE TABLE IF NOT EXISTS reparer(
     numero_objet INT NOT NULL REFERENCES objet(numero_objet),
     id_benevole INT NOT NULL REFERENCES benevole (id_benevole),
-    debut_reparation DATE NOT NULL,
-    fin_reparation DATE,
+    debut_reparation TIMESTAMP NOT NULL,
+    fin_reparation TIMESTAMP,
     resultat_reparation BOOLEAN NOT NULL
 );
 
@@ -87,3 +89,4 @@ CREATE TABLE IF NOT EXISTS participer (
     date_inscription DATE NOT NULL,
     present BOOLEAN
 );
+
